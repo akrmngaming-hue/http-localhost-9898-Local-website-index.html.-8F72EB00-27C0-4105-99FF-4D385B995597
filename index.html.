@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sorry My Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin:0;
+    font-family:'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+    overflow:hidden;
+  }
+  .container {
+    max-width: 750px;
+    background: rgba(255,255,255,0.9);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    position: relative;
+    z-index:2;
+  }
+  h1 {
+    font-family:'Pacifico',cursive;
+    color:#ff6b8a;
+    margin-bottom:15px;
+  }
+  .gif-box {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:20px;
+    opacity:0;
+    transform:translateY(30px);
+    transition: all 1s ease;
+  }
+  .gif-box.show {
+    opacity:1;
+    transform:translateY(0);
+  }
+  .gif-box img {
+    max-width: 250px;
+    border-radius: 15px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.1);
+  }
+  .btn {
+    margin-top:20px;
+    background:#ff6b8a;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:25px;
+    font-weight:600;
+    cursor:pointer;
+    font-size:16px;
+    box-shadow:0 6px 12px rgba(255,107,138,0.3);
+  }
+  .btn:hover {background:#ff5072;}
+  .message {
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.6;
+    color:#444;
+    display:none;
+    white-space:pre-line;
+  }
+  .typing {
+    border-right:3px solid #ff6b8a;
+    white-space:nowrap;
+    overflow:hidden;
+    animation: blink .7s step-end infinite;
+  }
+  @keyframes blink {50%{border-color:transparent}}
+
+  /* lovable paragraph */
+  .extra {
+    margin-top:25px;
+    font-size:19px;
+    color:#333;
+    font-style:italic;
+    opacity:0;
+    transition:opacity 1.5s ease;
+  }
+  .extra.show {
+    opacity:1;
+  }
+
+  /* floating hearts */
+  .heart {
+    position: absolute;
+    color: #ff6b8a;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+  }
+  @keyframes floatUp {
+    0% {transform: translateY(0) scale(0.8); opacity:1;}
+    100% {transform: translateY(-600px) scale(1.4); opacity:0;}
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>For My Wifey ❤️</h1>
+    <button class="btn" onclick="showSurprise()">Click Me 🫂</button>
+    <div class="gif-box" id="gifBox">
+      <!-- Replace these with your uploaded GIF links or local file names -->
+      <img src="38B37482-D8CA-4E20-BC1C-E62B3577EACF/hug.gif" alt="hug gif">
+      <img src="cute.gif" alt="cute gif">
+    </div>
+    <p id="loveMessage" class="message"></p>
+    <p id="extraPara" class="extra">
+      You are my safe place, my favorite hello and hardest goodbye. ❤️  
+      No matter how much I mess up, my heart always belongs to you 🫂💗.  
+      Forever yours — your little 🐭
+    </p>
+  </div>
+
+<script>
+const gifBox = document.getElementById("gifBox");
+const messageEl = document.getElementById("loveMessage");
+const extraPara = document.getElementById("extraPara");
+
+const text = `Sorry meri jaan ❤️  
+Mujhse galti ho gayi 🥺  
+Please forgive me 🫂💗  
+
+Tum meri duniya ho 🦉🐭  
+Main tumse bohot bohot pyaar karta hoon ❤️  
+Bas ek hug de do aur sab theek ho jaayega.`;
+
+function showSurprise(){
+  gifBox.classList.add("show");
+  messageEl.style.display = "block";
+  messageEl.classList.add("typing");
+  let i = 0;
+  function type(){
+    if(i < text.length){
+      messageEl.textContent = text.slice(0, i+1);
+      i++;
+      setTimeout(type, 70);
+    } else {
+      messageEl.classList.remove("typing");
+      setTimeout(()=> extraPara.classList.add("show"), 1000);
+    }
+  }
+  type();
+  startHearts();
+}
+
+function startHearts(){
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    heart.style.fontSize = (16 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=> heart.remove(), 4000);
+  }, 500);
+}
+</script>
+</body>
+</html>
